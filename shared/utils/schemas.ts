@@ -9,7 +9,7 @@ export const wishlistSchema = z.object({
 
 export const giftSchema = z.object({
   title: z.string().trim().min(1, 'Введите название').max(200, 'Не длиннее 200 символов'),
-  url: z.url({ protocol: /^https?$/ })
+  url: z.url({ protocol: /^https?$/, error: 'Нужна ссылка в виде: https://...' })
     .max(2000, 'Слишком длинная ссылка')
     .or(z.literal(''))
     .transform(value => value || null),

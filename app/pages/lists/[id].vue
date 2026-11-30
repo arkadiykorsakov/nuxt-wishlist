@@ -30,6 +30,10 @@ async function deleteWishList() {
     const message = (error as { data?: { message?: string } }).data?.message
     toast.add({ title: message ?? 'Не удалось удалить вишлист', color: 'error' })
   }
+  finally {
+    deleting.value = false
+    deleteOpen.value = false
+  }
 }
 
 type Gift = NonNullable<typeof wishlist.value>['gifts'][number]
