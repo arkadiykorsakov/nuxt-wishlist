@@ -21,6 +21,7 @@ export const wishlists = sqliteTable('wishlists', {
     onDelete: 'cascade',
   }).notNull(),
   title: text().notNull(),
+  slug: text().notNull().unique(),
   createdAt: createdAt(),
 }, table => [
   index('wishlists_user_id_idx').on(table.userId),
@@ -35,6 +36,7 @@ export const gifts = sqliteTable('gifts', {
   url: text(),
   price: integer(),
   note: text(),
+  reservationToken: text(),
   createdAt: createdAt(),
 }, table => [
   index('gifts_wishlist_id_idx').on(table.wishlistId),

@@ -1,11 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  gift?: {
-    title: string
-    url: string | null
-    price: number | null
-    note: string | null
-  }
+  gift?: GiftFields
 }>()
 
 const emit = defineEmits<{
@@ -30,6 +25,7 @@ function onPriceInput(event: Event) {
 }
 
 function onSubmit() {
+  console.log(state)
   emit('submit', { ...state })
 }
 </script>

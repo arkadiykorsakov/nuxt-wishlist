@@ -38,10 +38,6 @@ async function deleteWishList() {
 
 type Gift = NonNullable<typeof wishlist.value>['gifts'][number]
 
-function storeName(url: string) {
-  return new URL(url).hostname.replace(/^www\./, '')
-}
-
 const giftFormOpen = ref(false)
 const editedGift = ref<Gift>()
 
@@ -90,6 +86,16 @@ async function deleteGift() {
     giftToDelete.value = undefined
   }
 }
+
+async function copyPublicLink(slug: string) {
+  try {
+    await navigator.clipboard.writeText(`${location.origin}/w/${slug}`)
+    toast.add({ title: 'Ссылка скопирована', color: 'success' })
+  }
+  catch {
+    toast.add({ title: 'Не удалось скопировать ссылку', color: 'error' })
+  }
+}
 </script>
 
 <template>
@@ -105,24 +111,36 @@ async function deleteGift() {
       variant="link"
       class="mb-4 px-0"
     />
-    <div class="flex justify-between gap-5">
-      <h1 class="text-2xl font-semibold wrap-break-word">
-        {{ wishlist.title }}
-      </h1>
-      <div class="flex gap-2">
-        <UButton
-          icon="i-lucide-plus"
-          label="Добавить подарок"
-          @click="openGiftForm()"
-        />
-        <UButton
-          icon="i-lucide-trash-2"
-          label="Удалить"
-          color="error"
-          variant="soft"
-          @click="deleteOpen = true"
-        />
-      </div>
+    <h1 class="text-2xl font-semibold wrap-break-word mb-4">
+      {{ wishlist.title }}
+    </h1>
+    <div class="flex flex-wrap gap-2">
+      <UButton
+        icon="i-lucide-link"
+        label="Скопировать ссылку"
+        color="neutral"
+        variant="outline"
+        @click="copyPublicLink(wishlist.slug)"
+      />
+      <UButton
+        :to="`/w/${wishlist.slug}`"
+        target="_blank"
+        icon="i-lucide-eye"
+        color="neutral"
+        variant="outline"
+      />
+      <UButton
+        icon="i-lucide-plus"
+        label="Добавить подарок"
+        @click="openGiftForm()"
+      />
+      <UButton
+        icon="i-lucide-trash-2"
+        label="Удалить"
+        color="error"
+        variant="soft"
+        @click="deleteOpen = true"
+      />
     </div>
 
     <UEmpty
@@ -141,54 +159,30 @@ async function deleteGift() {
         v-for="gift in wishlist.gifts"
         :key="gift.id"
       >
-        <UCard
-          class="h-full"
-          :ui="{ root: 'flex flex-col', body: 'flex flex-1 flex-col gap-2' }"
-        >
-          <p class="font-medium wrap-break-word">
-            {{ gift.title }}
-          </p>
-          <p
-            v-if="gift.price"
-            class="text-xl font-bold"
-          >
-            {{ formatPrice(gift.price) }}
-          </p>
-          <p
-            v-if="gift.note"
-            class="text-sm text-muted wrap-break-word whitespace-pre-line"
-          >
-            {{ gift.note }}
-          </p>
-          <UButton
-            v-if="gift.url"
-            :to="gift.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            :label="storeName(gift.url)"
-            trailing-icon="i-lucide-external-link"
-            color="neutral"
-            variant="soft"
-            size="sm"
-            class="self-start"
-          />
-          <div class="mt-auto flex justify-end gap-1 pt-2">
+        <GiftCard :gift="gift">
+          <template #actions>
+            <UBadge
+              v-if="gift.reserved"
+              label="Забронирован"
+              color="neutral"
+              variant="subtle"
+            />
             <UButton
               icon="i-lucide-pencil"
               color="neutral"
               variant="ghost"
-              aria-label="Изменить"
+              class="ml-auto"
               @click="openGiftForm(gift)"
             />
             <UButton
               icon="i-lucide-trash-2"
               color="error"
               variant="ghost"
-              aria-label="Удалить"
+
               @click="giftToDelete = gift"
             />
-          </div>
-        </UCard>
+          </template>
+        </GiftCard>
       </li>
     </ul>
 
