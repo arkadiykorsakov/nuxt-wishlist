@@ -16,8 +16,18 @@ export default defineNuxtConfig({
     session: {
       maxAge: 60 * 60 * 24 * 7,
     },
+    public: {
+      siteUrl: 'http://localhost:3000',
+    },
   },
   compatibilityDate: '2025-07-15',
+  vite: {
+    server: {
+      allowedHosts: [
+        'quiet-lagoon-7689.a.tuna.free',
+      ],
+    },
+  },
   eslint: {
     config: { stylistic: true },
   },
