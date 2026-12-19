@@ -1,10 +1,7 @@
 <script setup lang="ts">
-const { loggedIn, user, clear } = useUserSession()
+const { loggedIn, user } = useUserSession()
 
-async function logout() {
-  await clear()
-  navigateTo('/')
-}
+const logout = useLogout()
 </script>
 
 <template>
@@ -20,6 +17,7 @@ async function logout() {
         />
         Вишлист
       </NuxtLink>
+
       <div class="flex items-center gap-2">
         <UColorModeButton />
         <template v-if="loggedIn && user">
