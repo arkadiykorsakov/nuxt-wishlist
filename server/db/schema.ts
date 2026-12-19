@@ -1,4 +1,5 @@
 import { integer, sqliteTable, text, index } from 'drizzle-orm/sqlite-core'
+import { wishlistColors, wishlistEmojis } from '../../shared/utils/wishlist-theme.ts'
 
 const createdAt = () => integer({ mode: 'timestamp' }).notNull().$defaultFn(() => new Date())
 
@@ -22,6 +23,9 @@ export const wishlists = sqliteTable('wishlists', {
   }).notNull(),
   title: text().notNull(),
   slug: text().notNull().unique(),
+  emoji: text({ enum: wishlistEmojis }).notNull().default('🎁'),
+  color: text({ enum: wishlistColors }).notNull().default('rose'),
+  eventDate: text(),
   createdAt: createdAt(),
 }, table => [
   index('wishlists_user_id_idx').on(table.userId),
