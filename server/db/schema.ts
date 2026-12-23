@@ -43,6 +43,7 @@ export const gifts = sqliteTable('gifts', {
   reservationToken: text(),
   createdAt: createdAt(),
   position: integer().notNull().default(0),
+  imageId: text(),
 }, table => [
   index('gifts_wishlist_id_idx').on(table.wishlistId),
 ])
